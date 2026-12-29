@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سجل الدرجات الذكي</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="سجل الدرجات">
+<meta name="theme-color" content="#263540">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#eef0f1;--ink:#1f2b35;--dim:#5a6873;--line:#d3d9dd;--band:#263540;--onband:#fff;--gold:#8f5c1f;--goldbg:#c08a4a;--red:#b3232b;--redbg:#fbe9e9;--btn:#263540;--onbtn:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141b21;--soft:#202a32;--ink:#eef1f3;--dim:#a5b1ba;--line:#36434d;--band:#0c1216;--gold:#e0ad6c;--red:#ff8d8d;--redbg:#3b2024;--btn:#e0ad6c;--onbtn:#1b1309}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141b21;--soft:#202a32;--ink:#eef1f3;--dim:#a5b1ba;--line:#36434d;--band:#0c1216;--gold:#e0ad6c;--red:#ff8d8d;--redbg:#3b2024;--btn:#e0ad6c;--onbtn:#1b1309}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.5;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:6px 14px}
+button.main{background:var(--btn);color:var(--onbtn);border-color:var(--btn);font-weight:700}
+button.bad{color:var(--red);border-color:currentColor}
+button:disabled{opacity:.45}
+input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 12px}
+:focus-visible{outline:3px solid var(--goldbg);outline-offset:2px}
+label{display:block;font-weight:500}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.dim{color:var(--dim);font-size:14px}.err{color:var(--red);font-size:14px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grow{flex:1}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="logo.js"></script>
+</head>
+<body>
+<style>
+.top{background:var(--band);color:var(--onband)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.top img{width:52px;height:52px;border-radius:50%;background:#fff;flex:none}
+.top h1{font-size:17px}.top p{margin:0;font-size:14px;color:#d5dde2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top button{background:none;border-color:#6d7f8c;color:#fff;flex:none}
+.hello{background:var(--band);color:#fff;text-align:center;padding:36px 16px 44px}
+.hello img{width:min(56vw,230px);background:#fff;border-radius:50%}
+.hello h1{font-size:32px;margin-top:16px}.hello p{margin:4px 0 0;color:#d5dde2}
+.form{max-width:460px;display:grid;gap:14px}
+.grade{margin:26px 0 10px;font-size:19px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{text-align:start;background:var(--soft);border:0;padding:12px 14px;display:block}
+.tile b{display:block;font:700 34px/1.3 "Noto Kufi Arabic",Tahoma,sans-serif;color:var(--gold)}
+.tile b{text-align:right}.tile span{display:block;font-size:14px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--goldbg)}
+.drop{border:2px dashed var(--goldbg);border-radius:12px;padding:26px 16px;text-align:center;display:block;cursor:pointer;margin-top:16px}
+.drop strong{display:block;font-size:19px}.drop input{position:absolute;width:1px;height:1px;opacity:0;min-height:0;padding:0}
+.drop:focus-within{outline:3px solid var(--goldbg)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:14px 0}
+.seg button{flex:1;border:0;border-radius:0}.seg [aria-pressed=true]{background:var(--btn);color:var(--onbtn);font-weight:700}
+.list{list-style:none;margin:8px 0;padding:0}
+.list li{border-bottom:1px solid var(--line)}
+.stu{display:flex;width:100%;align-items:center;gap:10px;border:0;border-radius:0;text-align:start;padding:9px 4px;background:none}
+.stu .n{width:26px;color:var(--dim);font-size:14px;flex:none}.stu .nm{flex:1}
+.stu .t{font-weight:700;font-size:18px;min-width:34px;text-align:center}
+.sy{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:700;flex:none}
+.sy.low{background:var(--redbg);color:var(--red)}
+.miss{font-size:13px;color:var(--red);display:block}
+.dist{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px;text-align:center}
+.dist div{background:var(--soft);border-radius:8px;padding:6px 2px}.dist b{display:block;font-size:20px;line-height:1.3}.dist span{font-size:13px;color:var(--dim)}
+.q{display:grid;grid-template-columns:1fr 84px;gap:10px;align-items:center;padding:7px 0}
+.q input,.f input{text-align:center;font-weight:700;font-size:18px;direction:ltr}
+input.over{border:2px solid var(--red);background:var(--redbg)}
+.sum{position:sticky;top:0;z-index:2;background:var(--band);color:#fff}
+.sum .wrap{padding-block:10px}.sum h2{font-size:18px}
+.nums{display:flex;gap:18px;margin-top:4px;align-items:baseline}.nums b{font-size:24px;line-height:1.2}.nums span{font-size:14px;color:#d5dde2}
+fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:12px 0}
+legend{font-weight:700;float:right;width:100%;display:flex;justify-content:space-between;margin-bottom:6px}
+.fs{clear:both;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.f{display:grid;grid-template-columns:1fr 62px;gap:4px}
+.f button{padding:4px;color:var(--gold)}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.card{background:var(--soft);border-radius:12px;padding:14px;margin:12px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gr{display:grid;grid-template-columns:minmax(0,1fr) 62px 66px 44px;gap:6px;align-items:end;margin-bottom:8px}
+.gr button{padding:0}.gr input{padding:8px 6px}.gr label{font-size:13px}
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:min(440px,calc(100vw - 32px));padding:20px}
+dialog::backdrop{background:#0009}
+dialog h2{font-size:19px;margin-bottom:8px}.stack{display:grid;gap:10px;margin-top:12px}
+#toast{position:fixed;inset-inline:16px;bottom:18px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;z-index:9}
+#inst{background:var(--goldbg);color:#1b1309;padding:8px 16px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}#inst button{color:#fff;background:#263540;border:0;padding:4px 14px}
+#live{background:var(--soft);border-bottom:1px solid var(--line);padding:6px 16px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+#live button{padding:4px 14px;font-size:14px}#live.ok{padding-block:3px;color:var(--dim)}
+.warn{background:var(--redbg);color:var(--red);padding:10px 16px;text-align:center;font-size:14px}
+</style>
+<div class="warn" id="nostore" hidden>التخزين مقفل في هذا المتصفح، والدرجات بتضيع إذا أغلقت الصفحة. صدّر نسخة احتياطية قبل الخروج.</div>
+<div id="inst" hidden></div>
+<div id="live" hidden></div>
+<main id="app"></main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="lib/xlsx.full.min.js" defer></script>
+<script src="lib/exceljs.min.js" defer></script>
+<script src="lib/jspdf.umd.min.js" defer></script>
+<script src="reader.js"></script>
+<script src="export.js"></script>
+<script src="autosave.js"></script>
+<script src="app.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>
